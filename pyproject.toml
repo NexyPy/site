@@ -22,3 +22,6 @@ pythonpath = ["."]
 [[tool.mypy.overrides]]
 module = "__nexy__.*"
 ignore_errors = true
+
+[tool.ruff.lint.per-file-ignores]
+"nexyconfig.py" = ["RUF012"]
