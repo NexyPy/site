@@ -1,0 +1,28 @@
+---
+from nexy import usePathname
+from src.content.docs import page_href, sections
+
+pathname = usePathname()
+---
+{% macro menu() %}
+{% for name, pages in sections() %}
+<div class="mb-7">
+  <p class="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{{ name }}</p>
+  <ul class="mt-2 space-y-1">
+    {% for page in pages %}
+    <li>
+      <a
+        href="{{ page_href(page) }}"
+        class="block rounded-md px-3 py-2 text-sm {% if pathname == page_href(page) %}bg-accent-soft font-semibold text-accent{% else %}text-muted hover:bg-accent-soft hover:text-accent{% endif %}"
+      >{{ page.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+{% endmacro %}
+<details open class="mb-8 border border-line bg-surface p-4 lg:hidden">
+  <summary class="cursor-pointer text-sm font-semibold">Documentation menu</summary>
+  <div class="mt-4">{{ menu() }}</div>
+</details>
+<nav aria-label="Documentation" class="hidden lg:block">{{ menu() }}</nav>

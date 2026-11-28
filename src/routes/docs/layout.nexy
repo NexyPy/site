@@ -1,0 +1,20 @@
+---
+from "@/components/Container.nexy" import Container
+from "@/components/DocsSidebar.nexy" import DocsSidebar
+from "@/components/SearchForm.nexy" import SearchForm
+
+children: prop[NexyElement]
+---
+<div class="border-b border-line bg-surface">
+  <Container class_name="grid gap-6 py-10 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-accent">Documentation</p>
+      <p class="mt-1 text-sm text-muted">Start with a task, then follow one clear answer.</p>
+    </div>
+    <SearchForm />
+  </Container>
+</div>
+<Container class_name="grid gap-10 py-12 lg:grid-cols-[14rem_minmax(0,1fr)]">
+  <DocsSidebar />
+  <div class="min-w-0">{{ children }}</div>
+</Container>

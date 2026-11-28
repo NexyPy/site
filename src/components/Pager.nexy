@@ -1,0 +1,22 @@
+---
+previous_href: prop[str] = ""
+previous_title: prop[str] = ""
+following_href: prop[str] = ""
+following_title: prop[str] = ""
+---
+{% if previous_href or following_href %}
+<nav aria-label="Page navigation" class="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+  {% if previous_href %}
+  <a href="{{ previous_href }}" class="rounded-lg border border-line p-4 hover:border-accent">
+    <span class="block text-xs font-semibold uppercase tracking-wide text-muted">Previous page</span>
+    <span class="mt-1 block font-medium">{{ previous_title }}</span>
+  </a>
+  {% endif %}
+  {% if following_href %}
+  <a href="{{ following_href }}" class="rounded-lg border border-line p-4 hover:border-accent sm:text-right">
+    <span class="block text-xs font-semibold uppercase tracking-wide text-muted">Next page</span>
+    <span class="mt-1 block font-medium">{{ following_title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

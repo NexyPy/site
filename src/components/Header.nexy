@@ -1,0 +1,19 @@
+---
+---
+<header class="sticky top-0 z-50 border-b border-line bg-background/95 backdrop-blur">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="flex h-16 items-center gap-6 overflow-x-auto">
+      <a href="/" class="flex shrink-0 items-center gap-3 py-3 text-base font-semibold">
+        <img src="/nexy-mark.svg" alt="" class="size-8" />
+        <span>Nexy</span>
+      </a>
+      <nav aria-label="Main navigation" class="flex items-center gap-1">
+        <a href="/docs" class="rounded-md px-3 py-3 text-sm font-medium hover:bg-accent-soft hover:text-accent">Docs</a>
+        <a href="/docs/getting-started/quick-start" class="rounded-md px-3 py-3 text-sm font-medium hover:bg-accent-soft hover:text-accent">Quick start</a>
+        <a href="/docs/core-concepts/project-structure" class="rounded-md px-3 py-3 text-sm font-medium hover:bg-accent-soft hover:text-accent">Guides</a>
+        <a href="/docs/search" class="rounded-md px-3 py-3 text-sm font-medium hover:bg-accent-soft hover:text-accent">Search</a>
+      </nav>
+      <a href="https://github.com/NexyPy/nexy" class="ml-auto shrink-0 rounded-md border border-line px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent">GitHub</a>
+    </div>
+  </div>
+</header>

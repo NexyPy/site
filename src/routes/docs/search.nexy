@@ -1,0 +1,41 @@
+---
+from nexy import useSearchParams
+from src.content.docs import page_href, search_pages
+
+params = useSearchParams()
+query = params.get("q", "")
+results = search_pages(query)
+---
+<article>
+  <nav aria-label="Breadcrumb" class="text-sm text-muted">
+    <a href="/docs" class="hover:text-accent">Docs</a>
+    <span aria-hidden="true" class="mx-3 border-l border-line"></span>
+    <span>Search</span>
+  </nav>
+  <header class="mt-6">
+    <h1 class="text-4xl font-semibold tracking-tight">Search the docs</h1>
+    <p class="mt-4 max-w-[58ch] text-lg text-muted">Search page titles, summaries and section names with the words you would say aloud.</p>
+  </header>
+
+  {% if query.strip() %}
+  <section class="mt-10">
+    <p class="text-sm text-muted">{{ results | length }} page(s) for "{{ query | e }}"</p>
+    {% if results %}
+    <ul class="mt-5 space-y-3">
+      {% for page in results %}
+      <li class="rounded-lg border border-line bg-surface p-4">
+        <a class="font-semibold text-accent underline underline-offset-4" href="{{ page_href(page) }}">{{ page.title }}</a>
+        <p class="mt-2 text-sm text-muted">{{ page.summary }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="mt-5 rounded-lg border border-line bg-surface p-4 text-muted">No page matched your search. Try a task such as routing, install or layout.</p>
+    {% endif %}
+  </section>
+  {% else %}
+  <section class="mt-10 rounded-lg border border-line bg-surface p-6">
+    <p class="text-muted">Type a task, a file name or a question in the search field above. The docs are also listed by task from the <a class="text-accent underline underline-offset-4" href="/docs">documentation home</a>.</p>
+  </section>
+  {% endif %}
+</article>

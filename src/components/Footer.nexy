@@ -1,0 +1,27 @@
+---
+from "@/components/Container.nexy" import Container
+---
+<footer class="mt-24 border-t border-line bg-surface">
+  <Container class_name="grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold">Nexy</p>
+      <p class="mt-2 max-w-xs text-sm text-muted">Pages and APIs in one Python project, served by one server.</p>
+    </div>
+    <div>
+      <p class="text-sm font-semibold">Learn</p>
+      <div class="mt-2 flex flex-col items-start gap-2 text-sm text-muted">
+        <a class="hover:text-accent" href="/docs/getting-started/what-is-nexy">What is Nexy</a>
+        <a class="hover:text-accent" href="/docs/getting-started/quick-start">Quick start</a>
+        <a class="hover:text-accent" href="/docs">All docs</a>
+      </div>
+    </div>
+    <div>
+      <p class="text-sm font-semibold">Project</p>
+      <div class="mt-2 flex flex-col items-start gap-2 text-sm text-muted">
+        <a class="hover:text-accent" href="https://github.com/NexyPy/nexy">GitHub</a>
+        <a class="hover:text-accent" href="https://pypi.org/project/nexy/">PyPI</a>
+        <a class="hover:text-accent" href="https://github.com/NexyPy/nexy/issues">Issues</a>
+      </div>
+    </div>
+  </Container>
+</footer>
